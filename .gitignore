@@ -11,5 +11,18 @@ appsettings.Production.json
 uploads/
 TestResults/
 
-# Zipped deployment bundles are too large for GitHub (publish/api.zip was 172 MB)
-publish/*.zip
+# Zipped deployment bundles are too large for GitHub (publish/api.zip was 172 MB,
+# publish.zip 165 MB) — anywhere in the repo, not just under publish/.
+*.zip
+
+# Debug symbols — build-for-staging.ps1 strips them; a local publish may leave them behind.
+publish/**/*.pdb
+
+# macOS Finder metadata
+.DS_Store
+
+# Runtime logs from local `dotnet run` (Serilog writes one file per day)
+src/Akrho.Api/logs/
+
+# TypeScript incremental-build cache, rewritten by every build
+*.tsbuildinfo
